@@ -32,12 +32,7 @@
     <div class="sidebar-user">
         <img class="avatar-img avatar-md sidebar-user-avatar" src="{{asset ('assetsAdmin/images/avatar/avatar.jpg')}}"
             alt="Administrator">
-        <strong>Administrator</strong>
+        <strong>{{ Auth::user()->name }}</strong>
         <small>Pengelola Toko</small>
-    </div>
-
-    <div class="sidebar-footer">
-        <span class="status-dot"></span>
-        <span class="sidebar-footer-text">System running smoothly</span>
     </div>
 </aside>

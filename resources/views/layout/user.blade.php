@@ -88,9 +88,39 @@
                                 class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1"
                                 style="top: -5px; left: 15px; height: 20px; min-width: 20px;">3</span>
                         </a>
-                        <a href="#" class="my-auto">
-                            <i class="fas fa-user fa-2x"></i>
-                        </a>
+
+                        @guest
+                        <div class=" dropdown my-auto">
+                            <a href="#" class=" dropdown-toggle " data-bs-toggle="dropdown">
+                                <i class="fas fa-user fa-2x"></i>
+                            </a>
+                            <div class=" dropdown-menu dropdown-menu-end">
+                                <a href="{{ route('login') }}" class=" dropdown-item">Login</a>
+                                <a href="{{ route('register') }}" class=" dropdown-item">Register</a>
+                            </div>
+                        </div>
+                        @endguest
+
+                        {{-- Tampil hanya untuk yang sudah login --}}
+                        @auth
+                        <div class=" dropdown my-auto">
+                            <a href="#" class=" dropdown-toggle " data-bs-toggle="dropdown">
+                                <i class="fas fa-user fa-2x"></i>
+                            </a>
+                            <div class=" dropdown-menu dropdown-menu-end">
+                                <h6 class=" dropdown-header">Halo, {{ Str::before(Auth::user()->name, ' ') }}</h6>
+                                <a href="{{ route('profile.edit') }}" class=" dropdown-item">Profil Saya</a>
+                                @if (Auth::user()->isAdmin())
+                                <a href="{{ route('admin.dashboard') }}" class=" dropdown-item">Admin Panel</a>
+                                @endif
+                                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <a href="{{ route('logout') }}" class="dropdown-item text-danger"
+                                        onclick="event.preventDefault(); this.closest('form').submit();">Logout</a>
+                                </form>
+                            </div>
+                        </div>
+                        @endauth
                     </div>
                 </div>
             </nav>
@@ -100,7 +130,7 @@
 
 
     <!-- Modal Search Start -->
-    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class=" modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-fullscreen">
             <div class="modal-content rounded-0">
                 <div class="modal-header">
@@ -161,16 +191,20 @@
                 <div class="col-lg-3 col-md-6">
                     <div class="footer-item">
                         <h4 class="text-light mb-3">Tentang Hanami Florist</h4>
-                        <p class="mb-4">Hanami Florist menyediakan berbagai rangkaian bunga segar untuk melengkapi
+                        <p class="mb-4">Hanami Florist menyediakan berbagai rangkaian bunga segar
+                            untuk
+                            melengkapi
                             setiap momen spesial Anda.</p>
-                        <a href="" class="btn border-secondary py-2 px-4 rounded-pill text-primary">Read More</a>
+                        <a href="" class="btn border-secondary py-2 px-4 rounded-pill text-primary">Read
+                            More</a>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="d-flex flex-column text-start footer-item">
                         <h4 class="text-light mb-3">Informasi Toko</h4>
                         <a class="btn-link" href="{{ route('user.beranda') }}">Beranda</a>
-                        <a class="btn-link" href="{{ route('user.katalog-produk') }}">Katalog Produk</a>
+                        <a class="btn-link" href="{{ route('user.katalog-produk') }}">Katalog
+                            Produk</a>
                         <a class="btn-link" href="{{ route('admin.dashboard') }}">Admin</a>
                     </div>
                 </div>
@@ -209,7 +243,8 @@
                     <!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->
                     <!--/*** If you'd like to use the template without the below author’s credit link/attribution link/backlink, ***/-->
                     <!--/*** you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". ***/-->
-                    Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a> Distributed By
+                    Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                    Distributed By
                     <a class="border-bottom" href="https://themewagon.com">ThemeWagon</a>
                 </div>
             </div>
@@ -226,7 +261,8 @@
 
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js">
+    </script>
     <script src="{{ asset('assetsUser/lib/easing/easing.min.js') }}"></script>
     <script src="{{ asset('assetsUser/lib/waypoints/waypoints.min.js') }}"></script>
     <script src="{{ asset('assetsUser/lib/lightbox/js/lightbox.min.js') }}"></script>
