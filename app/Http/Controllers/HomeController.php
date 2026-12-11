@@ -21,7 +21,7 @@ class HomeController extends Controller
     public function katalogProduk()
     {
         // Produk terbaru tampil paling atas
-        $produk = Produk::with('kategori')->latest()->get();
+        $produk = Produk::with('kategori')->latest()->paginate(9);
         $kategori = Kategori::with('produk')->get();
         $produkUnggulan = Produk::latest()->take(3)->get();
  

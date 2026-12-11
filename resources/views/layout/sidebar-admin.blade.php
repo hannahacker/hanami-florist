@@ -27,6 +27,12 @@
             <span class="nav-icon"><i class="bi bi-tags" aria-hidden="true"></i></span>
             <span class="nav-text">Data Kategori</span>
         </a>
+        <a href="{{ route('admin.transaksi.index') }}"
+            class="nav-link {{ request()->routeIs('admin.transaksi.*') ? 'active' : '' }}" id="menu-transaksi"
+            title="Data Transaksi">
+            <span class="nav-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+            <span class="nav-text">Data Transaksi Penjualan</span>
+        </a>
     </nav>
 
     <div class="sidebar-user">

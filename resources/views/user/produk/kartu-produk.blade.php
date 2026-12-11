@@ -16,9 +16,13 @@
         <div class="d-flex justify-content-between flex-lg-wrap">
             <p class="text-dark fs-5 fw-bold mb-0">
                 Rp{{number_format( $item->harga, 0,',','.')}}</p>
-            <a href="#" class="btn border border-secondary rounded-pill px-3 text-primary"><i
-                    class="fa fa-shopping-bag me-2 text-primary"></i>+
-                Keranjang</a>
+            <form action="{{ route('user.cart.add', $item->id) }}" method="POST">
+                @csrf
+                <button type="submit" class="btn border border-secondary rounded-pill px-3 text-primary">
+                    <i class="fa fa-shopping-bag me-2 text-primary"></i>+
+                    Keranjang
+                </button>
+            </form>
         </div>
     </div>
 </div>

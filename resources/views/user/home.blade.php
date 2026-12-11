@@ -8,13 +8,9 @@
             <div class="col-md-12 col-lg-7">
                 <h4 class="mb-3 text-secondary">Bunga Segar & Berkualitas</h4>
                 <h1 class="mb-5 display-3 text-primary">Ungkapkan Perasaan dengan Bunga</h1>
-                <div class="position-relative mx-auto">
-                    <input class="form-control border-2 border-secondary w-75 py-3 px-4 rounded-pill" type="number"
-                        placeholder="Cari bunga favoritmu">
-                    <button type="submit"
-                        class="btn btn-primary border-2 border-secondary py-3 px-4 position-absolute rounded-pill text-white h-100"
-                        style="top: 0; right: 25%;">Cari</button>
-                </div>
+                <a href="{{ route('user.katalog-produk') }}"
+                    class=" btn btn-primary border-secondary rounded-pill py-3 px-4 text-white">Lihat Katalog
+                    Produk</a>
             </div>
             <div class="col-md-12 col-lg-5">
                 <div id="carouselId" class="carousel slide position-relative" data-bs-ride="carousel">
@@ -281,5 +277,6 @@
             </div>
         </div>
     </div>
-    <!-- Featurs End -->
-    @endsection
+</div>
+<!-- Featurs End -->
+@endsection
